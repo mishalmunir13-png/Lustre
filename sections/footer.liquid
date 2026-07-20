@@ -1,0 +1,104 @@
+{%- assign scheme = section.settings.color_scheme | default: 'scheme-3' -%}
+
+<footer class="footer-wrapper {{ scheme }} section-padding" style="background-color: var(--color-bg); color: var(--color-text); border-top: 1px solid var(--color-border);">
+  <div class="page-width">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 3rem; margin-bottom: 4rem;">
+      
+      <!-- Brand & Newsletter -->
+      <div style="grid-column: span 2;">
+        <h3 style="font-size: 1.75rem; margin-bottom: 0.75rem;">{{ section.settings.newsletter_heading }}</h3>
+        <p style="opacity: 0.85; margin-bottom: 1.5rem; max-width: 420px;">{{ section.settings.newsletter_subtext }}</p>
+
+        {%- form 'customer', class: 'footer-newsletter-form' -%}
+          <input type="hidden" name="contact[tags]" value="newsletter">
+          <div class="form-field" style="max-width: 420px; display: flex; gap: 0.5rem;">
+            <div style="position: relative; flex-grow: 1;">
+              <input type="email" name="contact[email]" id="FooterEmail" class="form-input" placeholder=" " required>
+              <label for="FooterEmail" class="form-label">{{ 'general.newsletter.label' | t }}</label>
+            </div>
+            <button type="submit" class="btn btn-primary">{{ 'general.newsletter.button' | t }}</button>
+          </div>
+        {%- endform -%}
+      </div>
+
+      <!-- Links Column 1 -->
+      {%- if section.settings.menu_1 != blank -%}
+        <div>
+          <h4 style="font-size: 1.1rem; margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-accent);">{{ section.settings.menu_1.title }}</h4>
+          <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.6rem;">
+            {%- for link in section.settings.menu_1.links -%}
+              <li><a href="{{ link.url }}" class="nav-link-underline" style="font-size: 0.9rem; opacity: 0.9;">{{ link.title }}</a></li>
+            {%- endfor -%}
+          </ul>
+        </div>
+      {%- endif -%}
+
+      <!-- Links Column 2 -->
+      {%- if section.settings.menu_2 != blank -%}
+        <div>
+          <h4 style="font-size: 1.1rem; margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-accent);">{{ section.settings.menu_2.title }}</h4>
+          <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.6rem;">
+            {%- for link in section.settings.menu_2.links -%}
+              <li><a href="{{ link.url }}" class="nav-link-underline" style="font-size: 0.9rem; opacity: 0.9;">{{ link.title }}</a></li>
+            {%- endfor -%}
+          </ul>
+        </div>
+      {%- endif -%}
+
+    </div>
+
+    <!-- Bottom Bar -->
+    <div style="padding-top: 2rem; border-top: 1px solid var(--color-border); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem; font-size: 0.85rem; opacity: 0.8;">
+      <div>
+        &copy; {{ 'now' | date: "%Y" }} {{ shop.name }}. {{ 'sections.footer.copyright' | t }}
+      </div>
+
+      <div class="payment-icons" style="display: flex; gap: 0.5rem;">
+        {%- for type in shop.enabled_payment_types -%}
+          {{ type | payment_type_svg_tag: class: 'icon icon--full-color' }}
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    {
+      "type": "text",
+      "id": "newsletter_heading",
+      "label": "Newsletter heading",
+      "default": "Join the Lustre Club"
+    },
+    {
+      "type": "textarea",
+      "id": "newsletter_subtext",
+      "label": "Newsletter subtext",
+      "default": "Subscribe to receive editorial beauty updates, press-on drops, and VIP access."
+    },
+    {
+      "type": "link_list",
+      "id": "menu_1",
+      "label": "Footer Menu 1"
+    },
+    {
+      "type": "link_list",
+      "id": "menu_2",
+      "label": "Footer Menu 2"
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "options": [
+        { "value": "scheme-1", "label": "Scheme 1 (Default)" },
+        { "value": "scheme-2", "label": "Scheme 2 (Porcelain)" },
+        { "value": "scheme-3", "label": "Scheme 3 (Noir)" }
+      ],
+      "default": "scheme-3"
+    }
+  ]
+}
+{% endschema %}

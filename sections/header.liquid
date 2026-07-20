@@ -1,0 +1,104 @@
+<sticky-header class="header-section">
+  <header class="header-wrapper {{ section.settings.color_scheme }}" style="position: sticky; top: 0; z-index: 100; background-color: rgba(251, 247, 244, 0.85); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid rgba(43, 36, 34, 0.1); transition: transform 0.35s var(--global-easing);">
+    <div class="page-width" style="display: flex; align-items: center; justify-content: space-between; height: var(--header-height); position: relative;">
+      
+      <!-- Mobile Menu Trigger (Mobile only) -->
+      <div class="mobile-menu-trigger" style="display: none; flex: 1;">
+        <button type="button" data-action="open-mobile-menu" aria-label="Open navigation menu" style="padding: 0.5rem; font-size: 1.25rem;">
+          {% render 'icon', name: 'menu' %}
+        </button>
+      </div>
+
+      <!-- Desktop Navigation Links Left -->
+      <nav class="header-nav" style="display: flex; gap: 2rem; align-items: center; flex: 1;">
+        {%- for link in section.settings.menu.links -%}
+          <a href="{{ link.url }}" class="nav-link-underline" style="font-family: var(--font-body-family); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; color: var(--color-text);">
+            {{ link.title }}
+          </a>
+        {%- endfor -%}
+      </nav>
+
+      <!-- Brand Logo Center -->
+      <div class="header-logo-container" style="position: absolute; left: 50%; transform: translateX(-50%); text-align: center;">
+        <a href="/" class="header-logo" style="font-family: var(--font-heading-family); font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 800; letter-spacing: -0.04em; text-transform: uppercase; color: var(--color-text); white-space: nowrap;">
+          {%- if section.settings.logo != blank -%}
+            {{ section.settings.logo | image_url: width: 300 | image_tag: style: 'max-height: 40px; width: auto;', alt: shop.name }}
+          {%- else -%}
+            {{ shop.name | upcase }}
+          {%- endif -%}
+        </a>
+      </div>
+
+      <!-- Right Action Icons -->
+      <div class="header-actions" style="flex: 1; display: flex; align-items: center; justify-content: flex-end; gap: 1.25rem;">
+        <button type="button" data-action="open-search" aria-label="{{ 'general.accessibility.search' | t }}" style="padding: 0.25rem;">
+          {% render 'icon', name: 'search' %}
+        </button>
+
+        <a href="/account" class="desktop-account-icon" aria-label="{{ 'sections.header.account' | t }}" style="padding: 0.25rem;">
+          {% render 'icon', name: 'user' %}
+        </a>
+
+        <button type="button" data-action="open-cart" aria-label="{{ 'general.accessibility.cart' | t }}" style="position: relative; padding: 0.25rem;">
+          {% render 'icon', name: 'cart' %}
+          <span class="cart-count-bubble" style="position: absolute; top: -6px; right: -8px; background-color: var(--color-accent-2); color: #FFFFFF; font-size: 0.65rem; font-weight: 700; width: 18px; height: 18px; border-radius: var(--radius-full); display: flex; align-items: center; justify-content: center;">
+            {{ cart.item_count }}
+          </span>
+        </button>
+      </div>
+
+    </div>
+  </header>
+</sticky-header>
+
+<style>
+.header-wrapper.header-hidden {
+  transform: translateY(-100%);
+}
+
+.header-wrapper.header-visible {
+  transform: translateY(0);
+}
+
+@media (max-width: 989px) {
+  .header-nav {
+    display: none !important;
+  }
+  .mobile-menu-trigger {
+    display: block !important;
+  }
+  .desktop-account-icon {
+    display: none !important;
+  }
+}
+</style>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo image"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Navigation menu",
+      "default": "main-menu"
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "options": [
+        { "value": "scheme-1", "label": "Scheme 1 (Default)" },
+        { "value": "scheme-2", "label": "Scheme 2 (Porcelain)" },
+        { "value": "scheme-3", "label": "Scheme 3 (Noir)" }
+      ],
+      "default": "scheme-1"
+    }
+  ]
+}
+{% endschema %}

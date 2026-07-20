@@ -1,0 +1,198 @@
+{{ 'section-product.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'product-gallery.js' | asset_url }}" defer></script>
+<script src="{{ 'product-form.js' | asset_url }}" defer></script>
+<script src="{{ 'sticky-atc.js' | asset_url }}" defer></script>
+
+{%- assign first_variant = product.selected_or_first_available_variant -%}
+{%- assign scheme = section.settings.color_scheme | default: 'scheme-1' -%}
+
+<div class="main-product-section {{ scheme }} section-padding">
+  <div class="page-width">
+    
+    {% render 'breadcrumbs' %}
+
+    <div class="product-section-grid" style="margin-top: 1.5rem;">
+      
+      <!-- Media Gallery Column (55% desktop) -->
+      <div class="product-media-sticky">
+        <product-gallery class="gallery-wrapper" style="display: block;">
+          <div style="display: flex; gap: 1rem;">
+            
+            {%- if product.media.size > 1 -%}
+              <div class="gallery-thumbnails" style="display: flex; flex-direction: column; width: 85px; gap: 0.75rem; overflow-y: auto; margin-top: 0; padding-bottom: 0;">
+                {%- for media in product.media -%}
+                  <div class="gallery-thumb {% if forloop.first %}is-active{% endif %}" data-media-id="{{ media.id }}" style="width: 100%; aspect-ratio: 3/4; height: auto; border-radius: var(--radius-md);">
+                    {{ media | image_url: width: 200 | image_tag: loading: 'lazy', alt: media.alt }}
+                  </div>
+                {%- endfor -%}
+              </div>
+            {%- endif -%}
+
+            <div class="gallery-main-media" style="flex-grow: 1;">
+              <div class="gallery-zoom-container">
+                {%- if product.featured_media -%}
+                  {%- for media in product.media -%}
+                    <div class="gallery-media-item {% if forloop.first %}is-active{% endif %}" data-media-id="{{ media.id }}">
+                      {{ media | image_url: width: 1200 | image_tag: loading: 'eager', alt: media.alt | default: product.title }}
+                    </div>
+                  {%- endfor -%}
+                {%- else -%}
+                  {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+                {%- endif -%}
+              </div>
+            </div>
+
+          </div>
+        </product-gallery>
+      </div>
+
+      <!-- Product Info Column (45% desktop) -->
+      <div class="product-info-column" style="display: flex; flex-direction: column; gap: 1.25rem;">
+        {%- for block in section.blocks -%}
+          {%- case block.type -%}
+            {%- when 'vendor' -%}
+              <span class="eyebrow" style="letter-spacing: 0.15em;">{{ product.vendor }}</span>
+
+            {%- when 'title' -%}
+              <h1 style="font-family: var(--font-heading-family); font-size: clamp(2rem, 3.5vw, 3rem); line-height: 1.1; font-weight: 400; color: var(--color-text);">{{ product.title }}</h1>
+
+            {%- when 'price' -%}
+              <div class="product-price-wrapper" data-product-price style="font-size: 1.5rem; font-weight: 700; color: var(--color-accent); display: flex; align-items: center; gap: 0.75rem;">
+                {% render 'price', product: product %}
+              </div>
+
+            {%- when 'variant_picker' -%}
+              <product-form class="product-form-wrapper" style="display: block;">
+                {%- form 'product', product, id: 'product-form-main' -%}
+                  <input type="hidden" name="id" value="{{ first_variant.id }}">
+
+                  {%- unless product.has_only_default_variant -%}
+                    {%- for option in product.options_with_values -%}
+                      <div class="option-field" style="margin-bottom: 1.25rem;">
+                        <label style="font-family: var(--font-body-family); font-size: 0.75rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.15em; display: block; margin-bottom: 0.5rem; color: var(--color-text);">
+                          {{ option.name }}: <span style="font-weight: 400; opacity: 0.7;">{{ option.selected_value }}</span>
+                        </label>
+
+                        <div class="option-swatch-list">
+                          {%- for value in option.values -%}
+                            <input type="radio" id="Option-{{ option.position }}-{{ forloop.index0 }}" name="options[{{ option.name }}]" value="{{ value | escape }}" class="swatch-input" {% if option.selected_value == value %}checked{% endif %}>
+                            <label for="Option-{{ option.position }}-{{ forloop.index0 }}" class="swatch-label" style="border-radius: var(--radius-full); padding: 0.6rem 1.25rem; font-size: 0.8rem; font-family: var(--font-body-family); letter-spacing: 0.05em;">
+                              {%- assign downcase_option = option.name | downcase -%}
+                              {%- if downcase_option contains 'color' or downcase_option contains 'shade' -%}
+                                {% render 'color-swatch', value: value %}
+                              {%- endif -%}
+                              <span>{{ value }}</span>
+                            </label>
+                          {%- endfor -%}
+                        </div>
+                      </div>
+                    {%- endfor -%}
+                  {%- endunless -%}
+
+                  <div style="display: flex; gap: 1rem; margin-top: 1.5rem; align-items: center;">
+                    <div style="width: 110px;">
+                      <input type="number" name="quantity" value="1" min="1" class="form-input" style="padding: 0.85rem; text-align: center; border-radius: var(--radius-full); background: var(--color-surface); font-family: var(--font-body-family);">
+                    </div>
+
+                    <div style="flex-grow: 1;">
+                      <button type="submit" name="add" class="btn btn-primary btn-atc w-full" style="width: 100%; height: 52px; border-radius: var(--radius-full); font-size: 0.8rem; letter-spacing: 0.15em;" {% unless first_variant.available %}disabled{% endunless %}>
+                        <span class="btn-atc-text">
+                          {%- if first_variant.available -%}
+                            {{ 'products.product.add_to_cart' | t }} — {{ first_variant.price | money }}
+                          {%- else -%}
+                            {{ 'products.product.sold_out' | t }}
+                          {%- endif -%}
+                        </span>
+                        <span class="btn-atc-success">
+                          {% render 'icon', name: 'check' %} {{ 'products.product.added' | t }}
+                        </span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- USP Badges Row -->
+                  <div style="display: flex; justify-content: space-between; align-items: center; padding: 1.25rem 0; margin-top: 1.5rem; border-top: 1px solid rgba(43,36,34,0.1); border-bottom: 1px solid rgba(43,36,34,0.1); font-family: var(--font-body-family); font-size: 0.7rem; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; color: var(--color-text); opacity: 0.8;">
+                    <div><span style="color: var(--color-accent);">✦</span> REUSABLE 20X</div>
+                    <div><span style="color: var(--color-accent);">✦</span> APPLIES IN 5 MIN</div>
+                    <div><span style="color: var(--color-accent);">✦</span> FREE RETURNS</div>
+                  </div>
+
+                  <script type="application/json" data-product-variants>
+                    {{ product.variants | json }}
+                  </script>
+                {%- endform -%}
+              </product-form>
+
+            {%- when 'description' -%}
+              <div class="product-description" style="font-family: var(--font-body-family); font-size: 1rem; line-height: 1.7; opacity: 0.85; margin-top: 0.5rem;">
+                {{ product.description }}
+              </div>
+
+            {%- when 'collapsible_tab' -%}
+              <details class="accordion-item" style="margin-top: 0.5rem; border-bottom: 1px solid rgba(43,36,34,0.1);">
+                <summary class="accordion-header" style="font-family: var(--font-body-family); font-size: 0.8rem; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; cursor: pointer;">
+                  <span>{{ block.settings.heading }}</span>
+                  <div class="accordion-icon">{% render 'icon', name: 'chevron-down' %}</div>
+                </summary>
+                <div class="accordion-content-grid">
+                  <div class="accordion-content-inner" style="font-family: var(--font-body-family); font-size: 0.9rem; line-height: 1.6;">
+                    {{ block.settings.content }}
+                  </div>
+                </div>
+              </details>
+
+          {%- endcase -%}
+        {%- endfor -%}
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<!-- Mobile Sticky ATC Bar -->
+<sticky-atc>
+  <div class="sticky-atc-inner">
+    <div>
+      <span style="font-family: var(--font-heading-family); font-size: 1.1rem; display: block;">{{ product.title }}</span>
+      <span style="font-weight: 700; color: var(--color-accent); font-size: 0.9rem;">{{ first_variant.price | money }}</span>
+    </div>
+    <button type="button" class="btn btn-primary sticky-atc-submit" style="padding: 0.6rem 1.25rem; border-radius: var(--radius-full);">
+      {{ 'products.product.add_to_cart' | t }}
+    </button>
+  </div>
+</sticky-atc>
+
+{% schema %}
+{
+  "name": "Main Product Information",
+  "settings": [
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "options": [
+        { "value": "scheme-1", "label": "Scheme 1 (Default)" },
+        { "value": "scheme-2", "label": "Scheme 2 (Porcelain)" },
+        { "value": "scheme-3", "label": "Scheme 3 (Noir)" }
+      ],
+      "default": "scheme-1"
+    }
+  ],
+  "blocks": [
+    { "type": "vendor", "name": "Vendor" },
+    { "type": "title", "name": "Title" },
+    { "type": "price", "name": "Price" },
+    { "type": "variant_picker", "name": "Variant Picker & Form" },
+    { "type": "description", "name": "Description" },
+    {
+      "type": "collapsible_tab",
+      "name": "Collapsible Tab",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Application Guide" },
+        { "type": "richtext", "id": "content", "label": "Content", "default": "<p>1. Prep natural nails. 2. Apply gel tab. 3. Press down for 30s.</p>" }
+      ]
+    }
+  ]
+}
+{% endschema %}

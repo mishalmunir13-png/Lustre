@@ -1,0 +1,48 @@
+<div class="main-cart-section section-padding">
+  <div class="page-width" style="max-width: 800px;">
+    <h1 style="font-family: var(--font-heading-family); font-size: var(--font-h1); text-align: center; margin-bottom: 2rem;">
+      {{ 'cart.general.title' | t }}
+    </h1>
+
+    {%- if cart.item_count > 0 -%}
+      <form action="{{ routes.cart_url }}" method="post" id="cart">
+        <div style="display: flex; flex-direction: column; gap: 1.5rem; margin-bottom: 2rem;">
+          {%- for item in cart.items -%}
+            <div style="display: flex; gap: 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--color-border); align-items: center;">
+              {%- if item.image -%}
+                {{ item.image | image_url: width: 200 | image_tag: style: 'width: 100px; aspect-ratio: 4/5; object-fit: cover; border-radius: var(--radius-sm);' }}
+              {%- endif -%}
+              <div style="flex-grow: 1;">
+                <h3 style="font-family: var(--font-heading-family); font-size: 1.25rem;">{{ item.product.title }}</h3>
+                <span style="font-size: 0.9rem; opacity: 0.8;">{{ item.variant.title }}</span>
+                <div style="margin-top: 0.5rem; font-weight: 600;">{{ item.final_line_price | money }}</div>
+              </div>
+              <div>Qty: {{ item.quantity }}</div>
+            </div>
+          {%- endfor -%}
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; border-top: 2px solid var(--color-text); padding-top: 1.5rem;">
+          <span style="font-family: var(--font-heading-family); font-size: 1.5rem;">Subtotal</span>
+          <span style="font-size: 1.5rem; font-weight: 700;">{{ cart.total_price | money }}</span>
+        </div>
+
+        <div style="margin-top: 2rem; text-align: right;">
+          <button type="submit" name="checkout" class="btn btn-primary" style="padding: 1rem 2.5rem;">Proceed to Checkout &rarr;</button>
+        </div>
+      </form>
+    {%- else -%}
+      <div style="text-align: center; padding: 4rem 0;">
+        <p style="font-size: 1.2rem; margin-bottom: 1.5rem;">Your cart is currently empty.</p>
+        <a href="{{ routes.all_products_collection_url }}" class="btn btn-primary">Start Shopping</a>
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Main Cart Page",
+  "settings": []
+}
+{% endschema %}

@@ -1,0 +1,121 @@
+<script src="{{ 'bundle-builder.js' | asset_url }}" defer></script>
+
+{%- assign scheme = section.settings.color_scheme | default: 'scheme-1' -%}
+
+<div class="bundle-set-section {{ scheme }} section-padding">
+  <div class="page-width">
+    
+    <div style="text-align: center; margin-bottom: 3rem;">
+      {%- if section.settings.eyebrow != blank -%}
+        <span class="eyebrow" data-animate="fade-up">{{ section.settings.eyebrow }}</span>
+      {%- endif -%}
+      {% render 'heading-signature', heading: section.settings.heading, tag: 'h2', accent_word: section.settings.accent_word %}
+    </div>
+
+    <bundle-builder class="bundle-builder-wrapper" style="display: block; background-color: var(--color-surface); border-radius: var(--radius-lg); padding: 2.5rem; border: 1px solid var(--color-border);" data-animate="fade-up">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2rem; margin-bottom: 2rem;">
+        
+        {%- assign initial_total = 0 -%}
+
+        {%- for block in section.blocks -%}
+          {%- assign product = all_products[block.settings.product] -%}
+          {%- if product != blank -%}
+            {%- assign variant = product.selected_or_first_available_variant -%}
+            {%- assign initial_total = initial_total | plus: variant.price -%}
+
+            <div class="bundle-item-card" style="background-color: var(--color-bg); padding: 1.25rem; border-radius: var(--radius-md); border: 1px solid var(--color-border); position: relative;">
+              <input type="checkbox" class="bundle-item-checkbox" checked data-variant-id="{{ variant.id }}" data-price-cents="{{ variant.price }}" style="position: absolute; top: 1rem; right: 1rem; width: 20px; height: 20px; accent-color: var(--color-accent);">
+
+              {%- if product.featured_image -%}
+                {{ product.featured_image | image_url: width: 400 | image_tag: style: 'width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: var(--radius-sm); margin-bottom: 1rem;' }}
+              {%- endif -%}
+
+              <h4 style="font-family: var(--font-heading-family); font-size: 1.15rem; margin-bottom: 0.25rem;">{{ product.title }}</h4>
+              <span style="font-weight: 600; color: var(--color-accent);">{{ variant.price | money }}</span>
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+
+      </div>
+
+      <!-- Footer CTA -->
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--color-border);">
+        <div>
+          <span style="font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.7;">{{ 'sections.bundle.total_price' | t }}</span>
+          <div style="font-family: var(--font-heading-family); font-size: 2rem; font-weight: 700;" data-bundle-total-price>
+            {{ initial_total | money }}
+          </div>
+        </div>
+
+        <button type="button" data-action="add-bundle" class="btn btn-primary btn-atc" style="min-width: 240px;">
+          <span class="btn-atc-text">{{ 'sections.bundle.add_bundle_to_cart' | t }}</span>
+          <span class="btn-atc-success">
+            {% render 'icon', name: 'check' %} {{ 'sections.bundle.added_to_cart' | t }}
+          </span>
+        </button>
+      </div>
+    </bundle-builder>
+
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Bundle / Complete the Set",
+  "max_blocks": 4,
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow tag",
+      "default": "Better Together"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "The Ultimate Beauty Set"
+    },
+    {
+      "type": "text",
+      "id": "accent_word",
+      "label": "Italic Accent Word",
+      "default": "Ultimate"
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "options": [
+        { "value": "scheme-1", "label": "Scheme 1 (Default)" },
+        { "value": "scheme-2", "label": "Scheme 2 (Porcelain)" },
+        { "value": "scheme-3", "label": "Scheme 3 (Noir)" }
+      ],
+      "default": "scheme-1"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "product",
+      "name": "Bundle Product",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Product"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Bundle / Complete the Set",
+      "blocks": [
+        { "type": "product" },
+        { "type": "product" },
+        { "type": "product" }
+      ]
+    }
+  ]
+}
+{% endschema %}

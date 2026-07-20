@@ -1,0 +1,111 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero-banner",
+      "settings": {
+        "eyebrow": "Editorial Beauty Drop",
+        "heading": "High-shine press-on nails for instant perfection",
+        "accent_word": "instant",
+        "subtext": "Salon-grade durability meets 5-minute application. Zero glue mess, maximum glamour.",
+        "button_1_label": "Shop Press-Ons",
+        "button_2_label": "Explore Skincare"
+      }
+    },
+    "marquee": {
+      "type": "marquee-strip",
+      "settings": {
+        "text": "Salon-quality ✦ Reusable up to 3x ✦ 5-minute application ✦ Damage-free removal ✦ Vegan & Cruelty-Free ✦"
+      }
+    },
+    "featured_collection": {
+      "type": "featured-collection",
+      "settings": {
+        "eyebrow": "Best Sellers",
+        "heading": "Most coveted shade sets",
+        "accent_word": "coveted",
+        "products_to_show": 8,
+        "columns_desktop": 4
+      }
+    },
+    "shade_tiles": {
+      "type": "shade-collection-tiles",
+      "settings": {
+        "eyebrow": "Shop By Aesthetic",
+        "heading": "Find your signature shade",
+        "accent_word": "signature"
+      }
+    },
+    "before_after": {
+      "type": "before-after-slider",
+      "settings": {
+        "eyebrow": "Proven Results",
+        "heading": "Transform bare nails in 5 minutes",
+        "accent_word": "Transform",
+        "label_before": "Natural Nails",
+        "label_after": "Lustre Press-Ons"
+      }
+    },
+    "bundle": {
+      "type": "bundle-set",
+      "settings": {
+        "eyebrow": "Curated Sets",
+        "heading": "The Ultimate Salon Routine",
+        "accent_word": "Ultimate"
+      }
+    },
+    "brand_story": {
+      "type": "brand-story",
+      "settings": {
+        "eyebrow": "Our Mission",
+        "heading": "Reimagining press-on beauty for modern life",
+        "accent_word": "Reimagining",
+        "enable_watercolor": true
+      }
+    },
+    "social_proof": {
+      "type": "social-proof",
+      "settings": {}
+    },
+    "testimonials": {
+      "type": "testimonials",
+      "settings": {}
+    },
+    "ugc_gallery": {
+      "type": "ugc-gallery",
+      "settings": {
+        "eyebrow": "Community Love",
+        "heading": "#LustreBeauty in the wild",
+        "accent_word": "wild"
+      }
+    },
+    "blog_highlights": {
+      "type": "blog-highlights",
+      "settings": {
+        "eyebrow": "Beauty Journal",
+        "heading": "Pro nail art secrets",
+        "accent_word": "secrets"
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "heading": "Unlock 15% off your first set",
+        "accent_word": "first"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "marquee",
+    "featured_collection",
+    "shade_tiles",
+    "before_after",
+    "bundle",
+    "brand_story",
+    "social_proof",
+    "testimonials",
+    "ugc_gallery",
+    "blog_highlights",
+    "newsletter"
+  ]
+}

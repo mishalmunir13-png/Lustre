@@ -1,0 +1,28 @@
+{% comment %}
+  Renders pagination controls.
+  Accepts:
+  - paginate: {Object} Paginate liquid object
+{% endcomment %}
+{%- if paginate.parts.size > 0 -%}
+  <nav class="pagination" style="display: flex; justify-content: center; align-items: center; gap: 0.5rem; margin-top: 3rem;">
+    {%- if paginate.previous -%}
+      <a href="{{ paginate.previous.url }}" class="btn btn-secondary" style="padding: 0.5rem 1rem;">&larr; {{ 'general.accessibility.previous' | t }}</a>
+    {%- endif -%}
+
+    {%- for part in paginate.parts -%}
+      {%- if part.is_link -%}
+        <a href="{{ part.url }}" class="btn btn-secondary" style="padding: 0.5rem 1rem;">{{ part.title }}</a>
+      {%- else -%}
+        {%- if part.title == paginate.current_page -%}
+          <span class="btn btn-primary" style="padding: 0.5rem 1rem;">{{ part.title }}</span>
+        {%- else -%}
+          <span>{{ part.title }}</span>
+        {%- endif -%}
+      {%- endif -%}
+    {%- endfor -%}
+
+    {%- if paginate.next -%}
+      <a href="{{ paginate.next.url }}" class="btn btn-secondary" style="padding: 0.5rem 1rem;">{{ 'general.accessibility.next' | t }} &rarr;</a>
+    {%- endif -%}
+  </nav>
+{%- endif -%}

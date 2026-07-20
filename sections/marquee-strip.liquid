@@ -1,0 +1,40 @@
+{%- assign scheme = section.settings.color_scheme | default: 'scheme-1' -%}
+
+<div class="marquee-strip-section {{ scheme }}" style="background-color: var(--color-surface); color: var(--color-text); padding: 1.25rem 0; border-top: 1px solid rgba(43,36,34,0.1); border-bottom: 1px solid rgba(43,36,34,0.1); overflow: hidden;">
+  <div class="marquee-track" style="gap: 4rem; font-family: var(--font-body-family); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.3em; text-transform: uppercase;">
+    <span>{{ section.settings.text }}</span>
+    <span>{{ section.settings.text }}</span>
+    <span>{{ section.settings.text }}</span>
+    <span>{{ section.settings.text }}</span>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Marquee Strip",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Marquee Ticker Text",
+      "default": "SALON-QUALITY ✦ REUSABLE ✦ 5-MINUTE APPLICATION ✦ DAMAGE-FREE REMOVAL ✦ VEGAN & CRUELTY-FREE ✦"
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "options": [
+        { "value": "scheme-1", "label": "Scheme 1 (Default)" },
+        { "value": "scheme-2", "label": "Scheme 2 (Porcelain)" },
+        { "value": "scheme-3", "label": "Scheme 3 (Noir)" }
+      ],
+      "default": "scheme-1"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Marquee Strip"
+    }
+  ]
+}
+{% endschema %}

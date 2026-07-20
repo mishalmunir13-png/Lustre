@@ -1,0 +1,113 @@
+<script src="{{ 'testimonials-carousel.js' | asset_url }}" defer></script>
+
+{%- assign scheme = section.settings.color_scheme | default: 'scheme-2' -%}
+
+<div class="testimonials-section {{ scheme }} section-padding">
+  <div class="page-width">
+    
+    <testimonials-carousel class="testimonials-carousel-wrapper" style="display: block; max-width: 800px; margin: 0 auto; text-align: center;" data-autoplay="true" data-interval="6000" data-animate="fade-up">
+      <div class="testimonials-slides-container" style="position: relative; min-height: 240px;">
+        
+        {%- for block in section.blocks -%}
+          <div class="testimonial-slide {% if forloop.first %}is-active{% endif %}" style="position: absolute; inset: 0; opacity: 0; transition: opacity 0.5s var(--global-easing); pointer-events: none;">
+            <div style="display: flex; justify-content: center; gap: 0.25rem; color: var(--color-accent); margin-bottom: 1.25rem;">
+              {%- for i in (1..5) -%}
+                {% render 'icon', name: 'star' %}
+              {%- endfor -%}
+            </div>
+
+            <blockquote style="font-family: var(--font-heading-family); font-size: clamp(1.35rem, 2.5vw, 1.85rem); line-height: 1.35; margin-bottom: 1.5rem; font-style: italic;">
+              "{{ block.settings.quote }}"
+            </blockquote>
+
+            <div style="display: flex; align-items: center; justify-content: center; gap: 0.75rem;">
+              {%- if block.settings.avatar != blank -%}
+                {{ block.settings.avatar | image_url: width: 100 | image_tag: style: 'width: 44px; height: 44px; border-radius: var(--radius-full); object-fit: cover;' }}
+              {%- endif -%}
+              <div>
+                <span style="font-weight: 700; display: block; font-size: 0.95rem;">{{ block.settings.author }}</span>
+                {%- if block.settings.verified -%}
+                  <span class="label-uppercase" style="font-size: 0.7rem; color: var(--color-accent);">Verified Buyer</span>
+                {%- endif -%}
+              </div>
+            </div>
+          </div>
+        {%- endfor -%}
+
+      </div>
+
+      <!-- Controls -->
+      <div style="display: flex; align-items: center; justify-content: center; gap: 1.5rem; margin-top: 2rem;">
+        <button type="button" data-action="prev-slide" class="btn btn-secondary" style="border-radius: var(--radius-full); padding: 0.5rem 0.85rem;">&larr;</button>
+        <button type="button" data-action="next-slide" class="btn btn-secondary" style="border-radius: var(--radius-full); padding: 0.5rem 0.85rem;">&rarr;</button>
+      </div>
+    </testimonials-carousel>
+
+  </div>
+</div>
+
+<style>
+.testimonial-slide.is-active {
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+</style>
+
+{% schema %}
+{
+  "name": "Testimonials Carousel",
+  "settings": [
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "options": [
+        { "value": "scheme-1", "label": "Scheme 1 (Default)" },
+        { "value": "scheme-2", "label": "Scheme 2 (Porcelain)" },
+        { "value": "scheme-3", "label": "Scheme 3 (Noir)" }
+      ],
+      "default": "scheme-2"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "testimonial",
+      "name": "Testimonial",
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "Quote",
+          "default": "These press-ons survived 2 full weeks of typing, dishes, and workouts without a single pop-off. I'm obsessed!"
+        },
+        {
+          "type": "text",
+          "id": "author",
+          "label": "Author Name",
+          "default": "Camille R."
+        },
+        {
+          "type": "image_picker",
+          "id": "avatar",
+          "label": "Author Photo"
+        },
+        {
+          "type": "checkbox",
+          "id": "verified",
+          "label": "Verified Buyer Badge",
+          "default": true
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Testimonials Carousel",
+      "blocks": [
+        { "type": "testimonial" },
+        { "type": "testimonial" }
+      ]
+    }
+  ]
+}
+{% endschema %}

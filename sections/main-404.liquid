@@ -1,0 +1,15 @@
+<div class="main-404-section section-padding" style="text-align: center; padding: 6rem 1.5rem;">
+  <div class="page-width" style="max-width: 600px;">
+    <span class="eyebrow" style="font-size: 1rem; color: var(--color-accent);">Error 404</span>
+    <h1 style="font-family: var(--font-heading-family); font-size: clamp(3rem, 6vw, 5rem); margin: 1rem 0;">{{ 'templates.404.title' | t }}</h1>
+    <p style="font-size: 1.1rem; opacity: 0.85; margin-bottom: 2rem;">{{ 'templates.404.subtext' | t }}</p>
+    <a href="/" class="btn btn-primary">{{ 'templates.404.button' | t }} &rarr;</a>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Main 404",
+  "settings": []
+}
+{% endschema %}

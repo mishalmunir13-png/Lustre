@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-article",
+      "settings": {
+        "enable_dropcap": true
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

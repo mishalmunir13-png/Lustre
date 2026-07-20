@@ -1,0 +1,82 @@
+<script src="{{ 'count-up.js' | asset_url }}" defer></script>
+
+{%- assign scheme = section.settings.color_scheme | default: 'scheme-1' -%}
+
+<div class="social-proof-section {{ scheme }} section-padding" style="border-top: 1px solid var(--color-border); border-bottom: 1px solid var(--color-border);">
+  <div class="page-width">
+    
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2.5rem; text-align: center;" data-animate="stagger-children">
+      {%- for block in section.blocks -%}
+        <div>
+          <count-up-number data-target-number="{{ block.settings.number }}" data-prefix="{{ block.settings.prefix }}" data-suffix="{{ block.settings.suffix }}" style="display: block; font-family: var(--font-heading-family); font-size: clamp(2.5rem, 4vw, 3.75rem); font-weight: 700; color: var(--color-accent); line-height: 1;">
+            <span class="count-value">{{ block.settings.prefix }}{{ block.settings.number }}{{ block.settings.suffix }}</span>
+          </count-up-number>
+          <span style="display: block; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.85; margin-top: 0.5rem;">{{ block.settings.label }}</span>
+        </div>
+      {%- endfor -%}
+    </div>
+
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Social Proof / Stats Bar",
+  "max_blocks": 4,
+  "settings": [
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "options": [
+        { "value": "scheme-1", "label": "Scheme 1 (Default)" },
+        { "value": "scheme-2", "label": "Scheme 2 (Porcelain)" },
+        { "value": "scheme-3", "label": "Scheme 3 (Noir)" }
+      ],
+      "default": "scheme-1"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "stat",
+      "name": "Stat Block",
+      "settings": [
+        {
+          "type": "number",
+          "id": "number",
+          "label": "Target Number",
+          "default": 12000
+        },
+        {
+          "type": "text",
+          "id": "prefix",
+          "label": "Prefix Symbol",
+          "default": ""
+        },
+        {
+          "type": "text",
+          "id": "suffix",
+          "label": "Suffix Symbol",
+          "default": "+"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Happy Customers"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Social Proof / Stats Bar",
+      "blocks": [
+        { "type": "stat", "settings": { "number": 15000, "suffix": "+", "label": "Sets Sold" } },
+        { "type": "stat", "settings": { "number": 98, "suffix": "%", "label": "Satisfaction Rate" } },
+        { "type": "stat", "settings": { "number": 5, "suffix": " Min", "label": "Avg. Application Time" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

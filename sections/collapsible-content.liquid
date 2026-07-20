@@ -1,0 +1,101 @@
+{%- assign scheme = section.settings.color_scheme | default: 'scheme-1' -%}
+
+<div class="collapsible-content-section {{ scheme }} section-padding">
+  <div class="page-width" style="max-width: 800px;">
+    
+    {%- if section.settings.heading != blank -%}
+      <div style="text-align: center; margin-bottom: 3rem;">
+        {%- if section.settings.eyebrow != blank -%}
+          <span class="eyebrow" data-animate="fade-up">{{ section.settings.eyebrow }}</span>
+        {%- endif -%}
+        {% render 'heading-signature', heading: section.settings.heading, tag: 'h2', accent_word: section.settings.accent_word %}
+      </div>
+    {%- endif -%}
+
+    <div class="accordion-list" data-animate="fade-up">
+      {%- for block in section.blocks -%}
+        <details class="accordion-item" {% if forloop.first %}open{% endif %}>
+          <summary class="accordion-header">
+            <span>{{ block.settings.heading }}</span>
+            <div class="accordion-icon">
+              {% render 'icon', name: 'chevron-down' %}
+            </div>
+          </summary>
+          <div class="accordion-content-grid">
+            <div class="accordion-content-inner">
+              {{ block.settings.content }}
+            </div>
+          </div>
+        </details>
+      {%- endfor -%}
+    </div>
+
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Collapsible Content (FAQ)",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow tag",
+      "default": "Got Questions?"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Frequently asked questions"
+    },
+    {
+      "type": "text",
+      "id": "accent_word",
+      "label": "Italic Accent Word",
+      "default": "questions"
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "options": [
+        { "value": "scheme-1", "label": "Scheme 1 (Default)" },
+        { "value": "scheme-2", "label": "Scheme 2 (Porcelain)" },
+        { "value": "scheme-3", "label": "Scheme 3 (Noir)" }
+      ],
+      "default": "scheme-1"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "accordion",
+      "name": "Accordion Row",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Question",
+          "default": "How long do Lustre press-on nails stay on?"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Answer",
+          "default": "<p>With our non-damaging gel adhesive tabs, sets last up to 7-10 days. With our waterproof nail glue, sets last up to 2-3 full weeks!</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collapsible Content (FAQ)",
+      "blocks": [
+        { "type": "accordion" },
+        { "type": "accordion" },
+        { "type": "accordion" }
+      ]
+    }
+  ]
+}
+{% endschema %}

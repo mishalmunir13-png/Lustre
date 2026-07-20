@@ -1,0 +1,83 @@
+{% comment %}
+  Renders predictive search modal markup.
+{% endcomment %}
+
+<predictive-search class="predictive-search-modal" style="position: fixed; inset: 0; z-index: 999; pointer-events: none;">
+  <div class="search-modal-overlay" data-action="close-search" style="position: absolute; inset: 0; background-color: rgba(26,22,20,0.5); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); opacity: 0; transition: opacity 0.3s ease;"></div>
+  
+  <div class="search-modal-container" style="position: absolute; top: 0; left: 0; right: 0; background-color: var(--color-bg); padding: 3rem 1.5rem 2.5rem; border-bottom: 1px solid var(--color-border); transform: translateY(-100%); transition: transform 0.4s var(--global-easing); box-shadow: 0 10px 40px rgba(0,0,0,0.15);">
+    <div class="page-width" style="position: relative; max-width: 800px; margin: 0 auto;">
+      <button type="button" data-action="close-search" style="position: absolute; top: -1rem; right: 0; font-size: 1.25rem; cursor: pointer;" aria-label="{{ 'general.accessibility.close' | t }}">
+        {% render 'icon', name: 'close' %}
+      </button>
+
+      <form action="{{ routes.search_url }}" method="get" role="search" style="position: relative; margin-top: 0.5rem;">
+        <input type="search" name="q" placeholder="{{ 'search.input_placeholder' | t }}" style="width: 100%; font-family: var(--font-heading-family); font-size: clamp(1.5rem, 3.5vw, 2.5rem); padding-bottom: 0.75rem; border: none; border-bottom: 2px solid var(--color-accent); background: transparent; color: var(--color-text); outline: none;">
+      </form>
+
+      <div class="predictive-search-results" style="margin-top: 2rem; max-height: 60vh; overflow-y: auto;"></div>
+    </div>
+  </div>
+</predictive-search>
+
+<style>
+predictive-search.is-active { pointer-events: auto !important; }
+predictive-search.is-active .search-modal-overlay { opacity: 1 !important; }
+predictive-search.is-active .search-modal-container { transform: translateY(0) !important; }
+
+.predictive-search-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1.25rem;
+}
+
+.predictive-search-item {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  padding: 0.75rem;
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.predictive-search-item:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-accent);
+}
+
+.predictive-search-item img {
+  width: 60px;
+  height: 75px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+}
+
+.search-item-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.search-item-title {
+  font-family: var(--font-heading-family);
+  font-size: 1.05rem;
+  color: var(--color-text);
+}
+
+.search-item-price {
+  font-family: var(--font-body-family);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-accent);
+}
+
+.search-no-results {
+  font-family: var(--font-body-family);
+  font-size: 0.95rem;
+  opacity: 0.7;
+  padding: 1.5rem 0;
+  text-align: center;
+}
+</style>

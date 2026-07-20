@@ -1,0 +1,97 @@
+{
+  "current": {
+    "scheme_1_bg": "#FBF7F4",
+    "scheme_1_surface": "#F4E9E4",
+    "scheme_1_text": "#2B2422",
+    "scheme_1_accent": "#C9A24B",
+    "scheme_1_accent_2": "#D8A7A0",
+    "scheme_1_border": "#E6DDD8",
+    "scheme_2_bg": "#FAFAF8",
+    "scheme_2_surface": "#F0F0EC",
+    "scheme_2_text": "#1F2421",
+    "scheme_2_accent": "#9CAF97",
+    "scheme_2_accent_2": "#C5D3C2",
+    "scheme_2_border": "#E2E4DE",
+    "scheme_3_bg": "#1A1614",
+    "scheme_3_surface": "#27221F",
+    "scheme_3_text": "#F7F2EE",
+    "scheme_3_accent": "#D4AF37",
+    "scheme_3_accent_2": "#E8C872",
+    "scheme_3_border": "#3D3531",
+    "body_base_size": 16,
+    "heading_scale": 115,
+    "animation_intensity": "full",
+    "page_width": 1400,
+    "corner_radius": "soft",
+    "section_vertical_spacing": 72,
+    "button_style": "editorial",
+    "sale_badge_bg": "#C9A24B",
+    "sale_badge_text": "#FFFFFF",
+    "cart_type": "drawer",
+    "free_shipping_threshold": 75,
+    "sections": {
+      "announcement-bar": {
+        "type": "announcement-bar",
+        "settings": {
+          "text": "Salon-quality press-ons & botanical skincare ✦ Free shipping over $75",
+          "enable_marquee": false,
+          "color_scheme": "scheme-1"
+        }
+      },
+      "header": {
+        "type": "header",
+        "settings": {
+          "sticky_header_type": "on-scroll-up",
+          "color_scheme": "scheme-1"
+        }
+      },
+      "footer": {
+        "type": "footer",
+        "settings": {
+          "color_scheme": "scheme-3"
+        }
+      }
+    }
+  },
+  "presets": {
+    "Blush Éclat": {
+      "scheme_1_bg": "#FBF7F4",
+      "scheme_1_surface": "#F4E9E4",
+      "scheme_1_text": "#2B2422",
+      "scheme_1_accent": "#C9A24B",
+      "scheme_1_accent_2": "#D8A7A0",
+      "scheme_1_border": "#E6DDD8",
+      "body_base_size": 16,
+      "heading_scale": 115,
+      "animation_intensity": "full",
+      "corner_radius": "soft",
+      "button_style": "editorial"
+    },
+    "Porcelain": {
+      "scheme_1_bg": "#FAFAF8",
+      "scheme_1_surface": "#F0F0EC",
+      "scheme_1_text": "#1F2421",
+      "scheme_1_accent": "#9CAF97",
+      "scheme_1_accent_2": "#C5D3C2",
+      "scheme_1_border": "#E2E4DE",
+      "body_base_size": 16,
+      "heading_scale": 110,
+      "animation_intensity": "full",
+      "corner_radius": "sharp",
+      "button_style": "editorial"
+    },
+    "Noir Beauté": {
+      "scheme_1_bg": "#1A1614",
+      "scheme_1_surface": "#27221F",
+      "scheme_1_text": "#F7F2EE",
+      "scheme_1_accent": "#D4AF37",
+      "scheme_1_accent_2": "#E8C872",
+      "scheme_1_border": "#3D3531",
+      "body_base_size": 16,
+      "heading_scale": 120,
+      "animation_intensity": "full",
+      "corner_radius": "soft",
+      "button_style": "editorial"
+    }
+  }
+}

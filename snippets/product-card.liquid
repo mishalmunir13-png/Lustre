@@ -1,0 +1,90 @@
+{% comment %}
+  Renders a product card with animated hover crossfade, color swatch preview, and quick add.
+  Accepts:
+  - product_card_product: {Object} Product Liquid object
+  - show_vendor: {Boolean} Show product vendor
+  - show_swatches: {Boolean} Show shade/color swatches
+{% endcomment %}
+
+{%- assign first_variant = product_card_product.selected_or_first_available_variant -%}
+{%- assign secondary_image = product_card_product.images[1] -%}
+
+<div class="product-card" data-animate="fade-up">
+  <div class="product-card-media">
+    {%- if product_card_product.featured_media -%}
+      {{ product_card_product.featured_media | image_url: width: 600 | image_tag: 
+        loading: 'lazy',
+        widths: '300, 450, 600',
+        sizes: '(min-width: 990px) 25vw, (min-width: 750px) 33vw, 50vw',
+        class: 'primary-image',
+        alt: product_card_product.title
+      }}
+      {%- if secondary_image != blank -%}
+        {{ secondary_image | image_url: width: 600 | image_tag: 
+          loading: 'lazy',
+          widths: '300, 450, 600',
+          sizes: '(min-width: 990px) 25vw, (min-width: 750px) 33vw, 50vw',
+          class: 'secondary-image',
+          alt: product_card_product.title
+        }}
+      {%- endif -%}
+    {%- else -%}
+      {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+    {%- endif -%}
+
+    <div class="product-card-badges">
+      {%- if product_card_product.compare_at_price > product_card_product.price and product_card_product.available -%}
+        <span class="badge badge-sale">{{ 'products.product.sale' | t }}</span>
+      {%- endif -%}
+      {%- unless product_card_product.available -%}
+        <span class="badge badge-sold-out">{{ 'products.product.sold_out' | t }}</span>
+      {%- endunless -%}
+    </div>
+
+    <div class="product-card-quick-add">
+      {%- if product_card_product.available -%}
+        <product-form>
+          {%- form 'product', product_card_product -%}
+            <input type="hidden" name="id" value="{{ first_variant.id }}">
+            <button type="submit" name="add" class="btn btn-primary btn-atc w-full">
+              <span class="btn-atc-text">{{ 'products.product.quick_add' | t }}</span>
+              <span class="btn-atc-success">
+                {% render 'icon', name: 'check' %} {{ 'products.product.added' | t }}
+              </span>
+            </button>
+          {%- endform -%}
+        </product-form>
+      {%- else -%}
+        <button class="btn btn-secondary w-full" disabled>{{ 'products.product.sold_out' | t }}</button>
+      {%- endif -%}
+    </div>
+  </div>
+
+  <div class="product-card-info">
+    {%- if show_vendor and product_card_product.vendor != blank -%}
+      <div class="product-card-vendor">{{ product_card_product.vendor }}</div>
+    {%- endif -%}
+
+    <a href="{{ product_card_product.url }}" class="product-card-title">{{ product_card_product.title }}</a>
+
+    <div class="product-card-price">
+      {% render 'price', product: product_card_product %}
+    </div>
+
+    {%- if show_swatches -%}
+      {%- for option in product_card_product.options_with_values -%}
+        {%- assign downcase_name = option.name | downcase -%}
+        {%- if downcase_name contains 'color' or downcase_name contains 'colour' or downcase_name contains 'shade' -%}
+          <div class="product-card-swatches">
+            {%- for value in option.values limit: 5 -%}
+              {% render 'color-swatch', value: value %}
+            {%- endfor -%}
+            {%- if option.values.size > 5 -%}
+              <span style="font-size: 0.75rem; opacity: 0.6;">+{{ option.values.size | minus: 5 }}</span>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endif -%}
+  </div>
+</div>

@@ -1,0 +1,26 @@
+<div class="main-login-section section-padding">
+  <div class="page-width" style="max-width: 450px;">
+    <h1 style="font-family: var(--font-heading-family); font-size: var(--font-h1); text-align: center; margin-bottom: 2rem;">Customer Login</h1>
+
+    {%- form 'customer_login' -%}
+      <div class="form-field">
+        <input type="email" name="customer[email]" id="CustomerEmail" class="form-input" placeholder=" " required>
+        <label for="CustomerEmail" class="form-label">Email Address</label>
+      </div>
+
+      <div class="form-field">
+        <input type="password" name="customer[password]" id="CustomerPassword" class="form-input" placeholder=" " required>
+        <label for="CustomerPassword" class="form-label">Password</label>
+      </div>
+
+      <button type="submit" class="btn btn-primary w-full" style="width: 100%; margin-top: 1rem;">Sign In</button>
+    {%- endform -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Customer Login",
+  "settings": []
+}
+{% endschema %}

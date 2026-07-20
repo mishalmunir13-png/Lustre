@@ -1,0 +1,117 @@
+<!doctype html>
+<html class="no-js" lang="{{ request.locale.iso_code }}" data-animation-intensity="{{ settings.animation_intensity | default: 'full' }}">
+  <head>
+    {% render 'meta-tags' %}
+
+    <link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
+    
+    {{ 'base.css' | asset_url | stylesheet_tag }}
+    {{ 'motion.css' | asset_url | stylesheet_tag }}
+    {{ 'component-card.css' | asset_url | stylesheet_tag }}
+    {{ 'component-cart-drawer.css' | asset_url | stylesheet_tag }}
+
+    <style>
+      :root {
+        --color-bg: {{ settings.scheme_1_bg | default: '#fff8f6' }};
+        --color-surface: {{ settings.scheme_1_surface | default: '#f9ebe7' }};
+        --color-text: {{ settings.scheme_1_text | default: '#211a18' }};
+        --color-accent: {{ settings.scheme_1_accent | default: '#C9A24B' }};
+        --color-accent-2: {{ settings.scheme_1_accent_2 | default: '#7c544f' }};
+        --color-border: {{ settings.scheme_1_border | default: '#d1c5b2' }};
+
+        --font-heading-family: {{ settings.heading_font.family | default: "'EB Garamond', Cormorant Garamond, Georgia, serif" }}, {{ settings.heading_font.fallback_families }};
+        --font-body-family: {{ settings.body_font.family | default: "'Jost', Assistant, sans-serif" }}, {{ settings.body_font.fallback_families }};
+        --font-size-base: {{ settings.body_base_size | default: 16 }}px;
+        --page-max-width: {{ settings.page_width | default: 1400 }}px;
+        --section-spacing: {{ settings.section_vertical_spacing | default: 80 }}px;
+      }
+
+      [data-scheme="scheme-1"], .scheme-1 {
+        --color-bg: {{ settings.scheme_1_bg | default: '#fff8f6' }};
+        --color-surface: {{ settings.scheme_1_surface | default: '#f9ebe7' }};
+        --color-text: {{ settings.scheme_1_text | default: '#211a18' }};
+        --color-accent: {{ settings.scheme_1_accent | default: '#C9A24B' }};
+        --color-accent-2: {{ settings.scheme_1_accent_2 | default: '#7c544f' }};
+        --color-border: {{ settings.scheme_1_border | default: '#d1c5b2' }};
+      }
+
+      [data-scheme="scheme-2"], .scheme-2 {
+        --color-bg: {{ settings.scheme_2_bg | default: '#fff8f6' }};
+        --color-surface: {{ settings.scheme_2_surface | default: '#f3e5e2' }};
+        --color-text: {{ settings.scheme_2_text | default: '#211a18' }};
+        --color-accent: {{ settings.scheme_2_accent | default: '#795902' }};
+        --color-accent-2: {{ settings.scheme_2_accent_2 | default: '#7c544f' }};
+        --color-border: {{ settings.scheme_2_border | default: '#ede0dc' }};
+      }
+
+      [data-scheme="scheme-3"], .scheme-3 {
+        --color-bg: {{ settings.scheme_3_bg | default: '#1A1614' }};
+        --color-surface: {{ settings.scheme_3_surface | default: '#27221F' }};
+        --color-text: {{ settings.scheme_3_text | default: '#F7F2EE' }};
+        --color-accent: {{ settings.scheme_3_accent | default: '#D4AF37' }};
+        --color-accent-2: {{ settings.scheme_3_accent_2 | default: '#E8C872' }};
+        --color-border: {{ settings.scheme_3_border | default: '#3D3531' }};
+      }
+    </style>
+
+    <script>
+      document.documentElement.className = document.documentElement.className.replace('no-js', 'js');
+      window.Lustre = window.Lustre || {};
+      window.Lustre.animationIntensity = {{ settings.animation_intensity | default: 'full' | json }};
+    </script>
+
+    {{ content_for_header }}
+  </head>
+
+  <body class="template-{{ template.name }}">
+    <a class="skip-to-content-link btn btn-primary visually-hidden" href="#MainContent">
+      {{ 'general.accessibility.skip_to_text' | t }}
+    </a>
+
+    {% render 'icon-sprite' %}
+
+    {% sections 'header-group' %}
+    {% section 'announcement-bar' %}
+    {% section 'header' %}
+
+    <main id="MainContent" class="content-for-layout focus-none" tabindex="-1">
+      {{ content_for_layout }}
+    </main>
+
+    {% section 'footer' %}
+
+    {% render 'cart-drawer-content' %}
+    {% render 'predictive-search-modal' %}
+
+    <cart-drawer data-shipping-threshold="{{ settings.free_shipping_threshold | default: 75 }}">
+      <div class="cart-drawer-overlay"></div>
+      <div class="cart-drawer-container">
+        <div class="cart-drawer-header">
+          <h2 class="cart-drawer-title">{{ 'sections.cart_drawer.title' | t }}</h2>
+          <button type="button" data-action="close-cart" aria-label="{{ 'general.accessibility.close' | t }}">
+            {% render 'icon', name: 'close' %}
+          </button>
+        </div>
+
+        <div class="free-shipping-bar">
+          <div class="free-shipping-text" data-shipping-text>
+            {{ 'sections.cart_drawer.free_shipping_progress_html' | t: amount: '$75.00' }}
+          </div>
+          <div class="free-shipping-progress-track">
+            <div class="free-shipping-progress-fill"></div>
+          </div>
+        </div>
+
+        <div class="cart-drawer-content-inner" style="display: flex; flex-direction: column; flex-grow: 1;">
+          {% render 'cart-drawer-content' %}
+        </div>
+      </div>
+    </cart-drawer>
+
+    <!-- Global Scripts -->
+    <script src="{{ 'motion.js' | asset_url }}" defer></script>
+    <script src="{{ 'header-sticky.js' | asset_url }}" defer></script>
+    <script src="{{ 'cart-drawer.js' | asset_url }}" defer></script>
+    <script src="{{ 'predictive-search.js' | asset_url }}" defer></script>
+  </body>
+</html>

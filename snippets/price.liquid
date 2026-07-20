@@ -1,0 +1,15 @@
+{% comment %}
+  Renders product price formatting with sale & compare-at handling.
+  Accepts:
+  - product: {Object} Product Liquid object
+{% endcomment %}
+
+{%- assign price = product.price -%}
+{%- assign compare_at_price = product.compare_at_price -%}
+
+{%- if compare_at_price > price -%}
+  <span class="price-item price-sale" style="color: var(--color-accent); font-weight: 700;">{{ price | money }}</span>
+  <span class="price-item price-compare" style="text-decoration: line-through; opacity: 0.6; font-size: 0.85em;">{{ compare_at_price | money }}</span>
+{%- else -%}
+  <span class="price-item">{{ price | money }}</span>
+{%- endif -%}

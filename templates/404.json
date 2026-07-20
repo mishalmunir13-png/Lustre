@@ -1,0 +1,19 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-404"
+    },
+    "featured": {
+      "type": "featured-collection",
+      "settings": {
+        "eyebrow": "Popular Products",
+        "heading": "Explore our best sellers",
+        "accent_word": "best"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "featured"
+  ]
+}

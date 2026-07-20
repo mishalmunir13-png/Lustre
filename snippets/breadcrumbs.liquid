@@ -1,0 +1,20 @@
+{% comment %}
+  Renders breadcrumbs navigation.
+{% endcomment %}
+<nav class="breadcrumbs" aria-label="Breadcrumb" style="font-size: 0.8rem; opacity: 0.7; margin-bottom: 1.5rem;">
+  <a href="/">Home</a>
+  {%- if template contains 'product' -%}
+    {%- if collection.url -%}
+      <span style="margin: 0 0.35rem;">/</span>
+      <a href="{{ collection.url }}">{{ collection.title }}</a>
+    {%- endif -%}
+    <span style="margin: 0 0.35rem;">/</span>
+    <span>{{ product.title }}</span>
+  {%- elsif template contains 'collection' and collection.handle -%}
+    <span style="margin: 0 0.35rem;">/</span>
+    <span>{{ collection.title }}</span>
+  {%- elsif template contains 'page' -%}
+    <span style="margin: 0 0.35rem;">/</span>
+    <span>{{ page.title }}</span>
+  {%- endif -%}
+</nav>

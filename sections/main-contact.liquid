@@ -1,0 +1,51 @@
+<div class="main-contact-section section-padding">
+  <div class="page-width" style="max-width: 650px;">
+    <h1 style="font-family: var(--font-heading-family); font-size: var(--font-h1); text-align: center; margin-bottom: 1rem;">
+      {{ 'templates.contact.title' | t }}
+    </h1>
+
+    {%- if page.content != blank -%}
+      <div style="text-align: center; margin-bottom: 2rem; opacity: 0.85;">
+        {{ page.content }}
+      </div>
+    {%- endif -%}
+
+    {%- form 'contact', class: 'contact-form' -%}
+      {%- if form.posted_successfully? -%}
+        <div style="background-color: var(--color-surface); border: 1px solid var(--color-accent); padding: 1rem; border-radius: var(--radius-sm); margin-bottom: 1.5rem; text-align: center;">
+          {{ 'templates.contact.post_success' | t }}
+        </div>
+      {%- endif -%}
+
+      <div class="form-field">
+        <input type="text" name="contact[name]" id="ContactName" class="form-input" placeholder=" " required>
+        <label for="ContactName" class="form-label">{{ 'templates.contact.name' | t }}</label>
+      </div>
+
+      <div class="form-field">
+        <input type="email" name="contact[email]" id="ContactEmail" class="form-input" placeholder=" " required>
+        <label for="ContactEmail" class="form-label">{{ 'templates.contact.email' | t }}</label>
+      </div>
+
+      <div class="form-field">
+        <input type="tel" name="contact[phone]" id="ContactPhone" class="form-input" placeholder=" ">
+        <label for="ContactPhone" class="form-label">{{ 'templates.contact.phone' | t }}</label>
+      </div>
+
+      <div class="form-field">
+        <textarea name="contact[body]" id="ContactComment" class="form-input" style="min-height: 120px;" placeholder=" " required></textarea>
+        <label for="ContactComment" class="form-label">{{ 'templates.contact.comment' | t }}</label>
+      </div>
+
+      <button type="submit" class="btn btn-primary w-full" style="width: 100%;">{{ 'templates.contact.send' | t }}</button>
+    {%- endform -%}
+
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Contact Page",
+  "settings": []
+}
+{% endschema %}

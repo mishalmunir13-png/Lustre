@@ -1,0 +1,76 @@
+/* Lustre Theme - Collection Section */
+
+.collection-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+@media (min-width: 990px) {
+  .collection-layout.has-sidebar {
+    grid-template-columns: 260px 1fr;
+  }
+}
+
+.facets-wrapper {
+  background-color: var(--color-surface);
+  padding: 1.5rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+}
+
+.facet-group {
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.facet-title {
+  font-family: var(--font-heading-family);
+  font-size: 1.15rem;
+  margin-bottom: 0.75rem;
+}
+
+.facet-checkbox-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.facet-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .product-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.75rem;
+  }
+}
+
+@media (min-width: 1200px) {
+  .product-grid.grid-4-col {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.promo-tile-card {
+  grid-column: span 2;
+  background-color: var(--color-surface);
+  border-radius: var(--radius-md);
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border: 1px solid var(--color-accent);
+}

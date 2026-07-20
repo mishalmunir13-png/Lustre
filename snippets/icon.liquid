@@ -1,0 +1,9 @@
+{% comment %}
+  Renders an SVG icon from the icon-sprite.
+  Accepts:
+  - name: {String} Icon name ID (required)
+  - class: {String} Additional CSS class
+{% endcomment %}
+<svg class="icon icon-{{ name }} {{ class }}" aria-hidden="true" focusable="false">
+  <use href="#icon-{{ name }}"></use>
+</svg>

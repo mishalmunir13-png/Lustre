@@ -1,0 +1,88 @@
+{%- assign scheme = section.settings.color_scheme | default: 'scheme-1' -%}
+
+<div class="collection-tiles-section {{ scheme }} section-padding">
+  <div class="page-width">
+    
+    <div style="text-align: center; margin-bottom: 3rem;">
+      {%- if section.settings.eyebrow != blank -%}
+        <span class="eyebrow" data-animate="fade-up">{{ section.settings.eyebrow }}</span>
+      {%- endif -%}
+      {% render 'heading-signature', heading: section.settings.heading, tag: 'h2', accent_word: section.settings.accent_word %}
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;" data-animate="stagger-children">
+      {%- for block in section.blocks -%}
+        {%- assign collection = collections[block.settings.collection] -%}
+        {%- if collection != blank -%}
+          {% render 'collection-card', collection: collection %}
+        {%- else -%}
+          <div class="collection-tile-card" style="aspect-ratio: 4 / 5; background-color: var(--color-surface); border-radius: var(--radius-md); padding: 1.5rem; display: flex; align-items: flex-end;">
+            <h3 style="font-family: var(--font-heading-family); font-size: 1.5rem;">Sample Shade Collection</h3>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Shade Collection Tiles",
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow tag",
+      "default": "Shop by Aesthetic"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Discover your signature shade"
+    },
+    {
+      "type": "text",
+      "id": "accent_word",
+      "label": "Italic Accent Word",
+      "default": "signature"
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "options": [
+        { "value": "scheme-1", "label": "Scheme 1 (Default)" },
+        { "value": "scheme-2", "label": "Scheme 2 (Porcelain)" },
+        { "value": "scheme-3", "label": "Scheme 3 (Noir)" }
+      ],
+      "default": "scheme-1"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "collection",
+      "name": "Collection Tile",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Shade Collection Tiles",
+      "blocks": [
+        { "type": "collection" },
+        { "type": "collection" },
+        { "type": "collection" }
+      ]
+    }
+  ]
+}
+{% endschema %}

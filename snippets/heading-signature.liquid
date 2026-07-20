@@ -1,0 +1,31 @@
+{% comment %}
+  Renders signature line-mask rise heading with optional italic serif accent styling.
+  Accepts:
+  - heading: {String} Text string to display
+  - tag: {String} HTML tag (h1, h2, h3, etc.) Default: 'h2'
+  - class: {String} Additional classes
+  - accent_word: {String} Optional specific word to style as accent italic
+{% endcomment %}
+
+{%- assign heading_tag = tag | default: 'h2' -%}
+{%- assign words = heading | split: ' ' -%}
+{%- assign target_accent = accent_word | strip | downcase -%}
+
+<{{ heading_tag }} class="signature-heading {{ class }}" data-animate="heading-rise">
+  <span class="line-mask">
+    <span class="line-mask-text">
+      {%- if accent_word != blank -%}
+        {%- for word in words -%}
+          {%- assign clean_word = word | strip | remove: ',' | remove: '.' | remove: '!' | remove: '?' | downcase -%}
+          {%- if clean_word == target_accent -%}
+            <span class="accent-italic">{{ word }}</span>{% unless forloop.last %} {% endunless %}
+          {%- else -%}
+            {{ word }}{% unless forloop.last %} {% endunless %}
+          {%- endif -%}
+        {%- endfor -%}
+      {%- else -%}
+        {{ heading }}
+      {%- endif -%}
+    </span>
+  </span>
+</{{ heading_tag }}>

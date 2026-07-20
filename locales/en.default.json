@@ -1,0 +1,140 @@
+{
+  "general": {
+    "accessibility": {
+      "skip_to_text": "Skip to content",
+      "close": "Close",
+      "menu": "Menu",
+      "search": "Search",
+      "cart": "Cart",
+      "previous": "Previous",
+      "next": "Next",
+      "scroll_to_top": "Scroll to top"
+    },
+    "meta": {
+      "page": "Page {{ page }}"
+    },
+    "share": {
+      "share_on": "Share on {{ platform }}"
+    },
+    "newsletter": {
+      "label": "Email address",
+      "placeholder": "Enter your email address",
+      "button": "Subscribe",
+      "success": "Thank you for subscribing to Lustre."
+    },
+    "social": {
+      "links": {
+        "instagram": "Instagram",
+        "tiktok": "TikTok",
+        "pinterest": "Pinterest",
+        "youtube": "YouTube",
+        "facebook": "Facebook"
+      }
+    }
+  },
+  "sections": {
+    "header": {
+      "menu": "Main Menu",
+      "account": "Account",
+      "search": "Search",
+      "cart_count": "Cart ({{ count }})"
+    },
+    "footer": {
+      "copyright": "All rights reserved.",
+      "payment_methods": "Payment methods"
+    },
+    "before_after": {
+      "before": "Before",
+      "after": "After"
+    },
+    "bundle": {
+      "total_price": "Bundle total:",
+      "add_bundle_to_cart": "Add Set to Cart",
+      "added_to_cart": "Set Added!"
+    },
+    "cart_drawer": {
+      "title": "Your Cart",
+      "empty": "Your cart is currently empty.",
+      "continue_shopping": "Continue Shopping",
+      "subtotal": "Subtotal",
+      "taxes_and_shipping_policy_at_checkout_html": "Taxes and <a href=\"{{ link }}\">shipping</a> calculated at checkout",
+      "taxes_and_shipping_at_checkout": "Taxes and shipping calculated at checkout",
+      "checkout": "Proceed to Checkout",
+      "view_cart": "View Cart",
+      "note_label": "Order special instructions",
+      "free_shipping_progress_html": "You are <span>{{ amount }}</span> away from Free Shipping!",
+      "free_shipping_unlocked": "Congratulations! You've unlocked Free Shipping!",
+      "upsell_title": "Pairs Perfectly With"
+    },
+    "featured_collection": {
+      "view_all": "View All Products"
+    }
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Add to Cart",
+      "adding": "Adding...",
+      "added": "Added to Cart",
+      "sold_out": "Sold Out",
+      "unavailable": "Unavailable",
+      "quantity": "Quantity",
+      "sale": "Sale",
+      "regular_price": "Regular price",
+      "sale_price": "Sale price",
+      "unit_price": "Unit price",
+      "quick_add": "Quick Add",
+      "color_swatch": "Color: {{ color }}",
+      "complementary_products": "Complete The Look",
+      "sticky_atc": {
+        "select_options": "Select Options"
+      }
+    }
+  },
+  "collections": {
+    "general": {
+      "items_count": {
+        "one": "{{ count }} product",
+        "other": "{{ count }} products"
+      },
+      "filter_and_sort": "Filter and Sort",
+      "clear_all": "Clear all",
+      "apply": "Apply Filters",
+      "sort_by": "Sort by",
+      "no_products_found": "No products match your selected filters."
+    }
+  },
+  "search": {
+    "title": "Search Our Store",
+    "input_placeholder": "Search press-ons, shade, skincare...",
+    "no_results": "No results found for \"{{ terms }}\".",
+    "results_with_count": {
+      "one": "{{ count }} result for \"{{ terms }}\"",
+      "other": "{{ count }} results for \"{{ terms }}\""
+    },
+    "view_all_results": "View all results"
+  },
+  "cart": {
+    "general": {
+      "title": "Your Cart",
+      "note": "Special instructions for seller",
+      "remove": "Remove item",
+      "quantity_error": "You can only add {{ quantity }} of this item to your cart."
+    }
+  },
+  "templates": {
+    "404": {
+      "title": "Page Not Found",
+      "subtext": "The page you are looking for does not exist or has been moved.",
+      "button": "Back to Home"
+    },
+    "contact": {
+      "title": "Contact Us",
+      "name": "Name",
+      "email": "Email",
+      "phone": "Phone Number",
+      "comment": "Comment / Message",
+      "send": "Send Message",
+      "post_success": "Thanks for contacting us. We'll get back to you as soon as possible."
+    }
+  }
+}

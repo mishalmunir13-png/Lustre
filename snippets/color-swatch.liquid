@@ -1,0 +1,21 @@
+{% comment %}
+  Renders color swatch preview dot.
+  Accepts:
+  - value: {String} Color name (e.g. "Blush Rose", "French Nude", "Espresso")
+{% endcomment %}
+
+{%- assign color_name = value | handleize -%}
+{%- assign swatch_color = '#CCCCCC' -%}
+
+{%- case color_name -%}
+  {%- when 'nude' or 'french-nude' -%} {%- assign swatch_color = '#F3D6C6' -%}
+  {%- when 'blush' or 'blush-rose' -%} {%- assign swatch_color = '#EBB6B1' -%}
+  {%- when 'rose' or 'dusty-rose' -%} {%- assign swatch_color = '#D8A7A0' -%}
+  {%- when 'gold' or 'antique-gold' -%} {%- assign swatch_color = '#C9A24B' -%}
+  {%- when 'espresso' or 'noir' -%} {%- assign swatch_color = '#2B2422' -%}
+  {%- when 'sage' -%} {%- assign swatch_color = '#9CAF97' -%}
+  {%- when 'red' or 'crimson' -%} {%- assign swatch_color = '#B22222' -%}
+  {%- when 'white' or 'porcelain' -%} {%- assign swatch_color = '#FAFAF8' -%}
+{%- endcase -%}
+
+<span class="swatch-pill" style="background-color: {{ swatch_color }};" title="{{ value }}"></span>

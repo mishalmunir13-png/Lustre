@@ -1,0 +1,163 @@
+{{ 'section-collection.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'facets.js' | asset_url }}" defer></script>
+
+{%- assign scheme = section.settings.color_scheme | default: 'scheme-1' -%}
+
+<div class="main-collection-section {{ scheme }} section-padding">
+  <div class="page-width">
+    
+    <!-- Collection Banner -->
+    <div style="text-align: center; margin-bottom: 2.5rem;">
+      <h1 style="font-family: var(--font-heading-family); font-size: clamp(2.5rem, 4vw, 4rem); margin-bottom: 0.75rem; color: var(--color-text);">{{ collection.title }}</h1>
+      {%- if collection.description != blank -%}
+        <p style="max-width: 650px; margin: 0 auto; opacity: 0.85; font-family: var(--font-body-family); font-size: 1.1rem; line-height: 1.6;">{{ collection.description }}</p>
+      {%- endif -%}
+    </div>
+
+    <!-- Collection Toolbar -->
+    <div style="display: flex; justify-content: space-between; align-items: center; padding: 1.25rem 0; margin-bottom: 2.5rem; border-top: 1px solid rgba(43,36,34,0.1); border-bottom: 1px solid rgba(43,36,34,0.1); font-family: var(--font-body-family); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase;">
+      <div>FILTER</div>
+      <div style="opacity: 0.6;">{{ collection.products_count }} PRODUCTS</div>
+      <div>SORT BY: <span style="color: var(--color-accent);">FEATURED</span></div>
+    </div>
+
+    {%- paginate collection.products by section.settings.products_per_page -%}
+      <div class="collection-layout {% if section.settings.enable_filtering %}has-sidebar{% endif %}">
+        
+        {%- if section.settings.enable_filtering -%}
+          <!-- Filter Sidebar -->
+          <facet-filters class="facets-wrapper">
+            <form id="FacetFiltersForm">
+              <div class="facet-group">
+                <h3 class="facet-title" style="font-family: var(--font-body-family); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase;">{{ 'collections.general.sort_by' | t }}</h3>
+                <select name="sort_by" class="form-input" style="padding: 0.6rem; border-radius: var(--radius-full); font-size: 0.8rem; font-family: var(--font-body-family);">
+                  {%- for option in collection.sort_options -%}
+                    <option value="{{ option.value }}" {% if option.value == collection.sort_by %}selected{% endif %}>
+                      {{ option.name }}
+                    </option>
+                  {%- endfor -%}
+                </select>
+              </div>
+
+              {%- for filter in collection.filters -%}
+                <div class="facet-group">
+                  <h3 class="facet-title" style="font-family: var(--font-body-family); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase;">{{ filter.label }}</h3>
+                  <div class="facet-checkbox-list">
+                    {%- for value in filter.values -%}
+                      <label class="facet-label" style="font-family: var(--font-body-family); font-size: 0.85rem;">
+                        <input type="checkbox" name="{{ value.param_name }}" value="{{ value.value }}" {% if value.active %}checked{% endif %}>
+                        <span>{{ value.label }} ({{ value.count }})</span>
+                      </label>
+                    {%- endfor -%}
+                  </div>
+                </div>
+              {%- endfor -%}
+            </form>
+          </facet-filters>
+        {%- endif -%}
+
+        <!-- Product Grid -->
+        <div>
+          {%- if collection.products.size > 0 -%}
+            <div id="product-grid" class="product-grid grid-{{ section.settings.columns_desktop }}-col" data-animate="stagger-children">
+              {%- for product in collection.products -%}
+                {% render 'product-card', product_card_product: product, show_swatches: true %}
+
+                <!-- Optional Promo Tile Injection -->
+                {%- if forloop.index == 4 and section.settings.show_promo_tile -%}
+                  <div class="promo-tile-card" style="background-color: var(--color-surface); border-radius: var(--radius-lg); padding: 2.5rem; text-align: center; border: 1px solid var(--color-border); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem;">
+                    <span class="eyebrow" style="letter-spacing: 0.15em;">{{ section.settings.promo_eyebrow }}</span>
+                    <h3 style="font-family: var(--font-heading-family); font-size: 1.75rem; line-height: 1.2;">{{ section.settings.promo_heading }}</h3>
+                    <a href="{{ section.settings.promo_link }}" class="btn btn-primary" style="padding: 0.8rem 2rem;">{{ section.settings.promo_button_text }}</a>
+                  </div>
+                {%- endif -%}
+              {%- endfor -%}
+            </div>
+
+            {% render 'pagination', paginate: paginate %}
+          {%- else -%}
+            <p style="text-align: center; padding: 4rem 0;">{{ 'collections.general.no_products_found' | t }}</p>
+          {%- endif -%}
+        </div>
+
+      </div>
+    {%- endpaginate -%}
+
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Main Collection",
+  "settings": [
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "min": 8,
+      "max": 24,
+      "step": 4,
+      "label": "Products per page",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "min": 2,
+      "max": 4,
+      "step": 1,
+      "label": "Desktop grid columns",
+      "default": 3
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_filtering",
+      "label": "Enable Search & Discovery filtering",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Promo Tile Block"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_promo_tile",
+      "label": "Inject promo tile in grid",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "promo_eyebrow",
+      "label": "Promo Eyebrow",
+      "default": "New shades every month"
+    },
+    {
+      "type": "text",
+      "id": "promo_heading",
+      "label": "Promo Heading",
+      "default": "Join our editorial list for early access to limited seasonal drops."
+    },
+    {
+      "type": "text",
+      "id": "promo_button_text",
+      "label": "Promo Button Label",
+      "default": "Discover More"
+    },
+    {
+      "type": "url",
+      "id": "promo_link",
+      "label": "Promo Link"
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "options": [
+        { "value": "scheme-1", "label": "Scheme 1 (Default)" },
+        { "value": "scheme-2", "label": "Scheme 2 (Porcelain)" },
+        { "value": "scheme-3", "label": "Scheme 3 (Noir)" }
+      ],
+      "default": "scheme-1"
+    }
+  ]
+}
+{% endschema %}

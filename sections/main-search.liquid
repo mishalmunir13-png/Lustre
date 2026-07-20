@@ -1,0 +1,33 @@
+<div class="main-search-section section-padding">
+  <div class="page-width">
+    <div style="text-align: center; margin-bottom: 3rem;">
+      <h1 style="font-family: var(--font-heading-family); font-size: var(--font-h1);">
+        {%- if search.performed -%}
+          {{ 'search.results_with_count' | t: terms: search.terms, count: search.results_count }}
+        {%- else -%}
+          {{ 'search.title' | t }}
+        {%- endif -%}
+      </h1>
+    </div>
+
+    {%- if search.performed -%}
+      {%- paginate search.results by 12 -%}
+        <div class="product-grid grid-4-col" data-animate="stagger-children">
+          {%- for item in search.results -%}
+            {%- if item.object_type == 'product' -%}
+              {% render 'product-card', product_card_product: item, show_swatches: true %}
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+        {% render 'pagination', paginate: paginate %}
+      {%- endpaginate -%}
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Main Search Results",
+  "settings": []
+}
+{% endschema %}

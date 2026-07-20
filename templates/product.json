@@ -1,0 +1,49 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "vendor": { "type": "vendor" },
+        "title": { "type": "title" },
+        "price": { "type": "price" },
+        "variant_picker": { "type": "variant_picker" },
+        "description": { "type": "description" },
+        "tab_app": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Application Guide",
+            "content": "<p>1. Prep natural nails. 2. Apply non-damaging adhesive tab or waterproof glue. 3. Press firmly for 30s.</p>"
+          }
+        },
+        "tab_ship": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Shipping & Returns",
+            "content": "<p>Free standard shipping on orders over $75. 30-day hassle-free returns on unopened sets.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "vendor",
+        "title",
+        "price",
+        "variant_picker",
+        "description",
+        "tab_app",
+        "tab_ship"
+      ]
+    },
+    "recommendations": {
+      "type": "featured-collection",
+      "settings": {
+        "eyebrow": "Complete The Look",
+        "heading": "Pairs perfectly with",
+        "accent_word": "perfectly"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "recommendations"
+  ]
+}
